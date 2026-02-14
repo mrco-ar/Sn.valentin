@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estrellas y Deseos</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(#000015, #000);
+      height: 100vh;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      cursor: crosshair;
+    }
+
+    h1 {
+      text-align: center;
+      padding-top: 30px;
+      font-size: 2.5em;
+      color: #fffd;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Fondo con estrellas brillando */
+    .estrella-brillante {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: brillar 2s infinite alternate;
+    }
+
+    @keyframes brillar {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* Estrella fugaz */
+    .estrella {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      box-shadow: 0 0 6px white;
+      animation: estrella 1.5s linear forwards;
+    }
+
+    @keyframes estrella {
+      0% { transform: translate(0, 0); opacity: 1; }
+      100% { transform: translate(-200px, 200px); opacity: 0; }
+    }
+
+    /* Deseo */
+    .deseo {
+      position: absolute;
+      font-size: 1.2em;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+      animation: fadeOut 5s ease forwards;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Feliz dia mamor, pide un deseo</h1>
+
+  <script>
+    // Lista de deseos
+    const deseos = [
+      "Deseo toda una vida contigo.",
+      "Que nuestro amor sea para siempre.",
+      "Un beso por cada estrella.",
+      "Hacer una familia juntos.",
+      "Nuestro amor es eterno.",
+      "Nunca dejar de abrazarte.",
+      "Darte besos los que resta de mi vida.",
+      "Amarte hasta el fin del universo.",
+      "Que siempre estés a mi lado.",
+      "Tú, yo, y las estrellasñ."
+    ];
+
+    // Crear fondo con estrellas brillantes
+    const cantidad = 150;
+    for (let i = 0; i < cantidad; i++) {
+      const estrella = document.createElement('div');
+      estrella.classList.add('estrella-brillante');
+      estrella.style.left = `${Math.random() * 100}%`;
+      estrella.style.top = `${Math.random() * 100}%`;
+      estrella.style.animationDelay = `${Math.random() * 5}s`;
+      document.body.appendChild(estrella);
+    }
+
+    // Estrella fugaz y deseo al hacer clic
+    document.body.addEventListener('click', (e) => {
+      const estrella = document.createElement('div');
+      estrella.classList.add('estrella');
+      estrella.style.left = `${e.clientX}px`;
+      estrella.style.top = `${e.clientY}px`;
+      document.body.appendChild(estrella);
+      setTimeout(() => estrella.remove(), 2000);
+
+      const deseo = document.createElement('div');
+      deseo.classList.add('deseo');
+      deseo.innerText = deseos[Math.floor(Math.random() * deseos.length)];
+      deseo.style.left = `${e.clientX + 10}px`;
+      deseo.style.top = `${e.clientY - 20}px`;
+      document.body.appendChild(deseo);
+      setTimeout(() => deseo.remove(), 5000);
+    });
+  </script>
+
+</body>
+</html>
